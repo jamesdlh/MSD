@@ -1,0 +1,58 @@
+==== Q1.3  Frequency-response estimates ====
+Sampling: Ts = 30 us -> fs = 33333.3 Hz, Nyquist frequency = 16666.7 Hz
+Record length N = 507229 samples = 15.22 s (whole record used)
+
+Setting A: Hann window 4096 samples (0.123 s), 50% overlap, nfft = 4096
+           frequency resolution df = 8.14 Hz, number of averages = 246
+           frequencies from df = 8.14 Hz up to fs/2 = 16667 Hz
+
+Setting B: Hann window 32768 samples (0.983 s), 50% overlap, nfft = 32768
+           frequency resolution df = 1.02 Hz, number of averages = 29
+           frequencies from df = 1.02 Hz up to fs/2 = 16667 Hz
+
+Setting B values (|H| in dB, phase in deg, coherence, random error eps):
+  f [Hz] | S = r->e                    | CS = r->u                   | T = r->y                   
+       2 |  -40.3    92.6 0.85 0.055 |    2.9     4.4 1.00 0.007 |    0.0    -0.5 1.00 0.001
+       5 |  -30.9    96.1 0.99 0.014 |    3.2     4.6 1.00 0.005 |    0.0    -1.6 1.00 0.000
+      10 |  -24.5    97.2 1.00 0.009 |    3.1     3.7 1.00 0.004 |    0.1    -3.3 1.00 0.001
+      20 |  -18.0    98.8 1.00 0.005 |    3.4     0.8 1.00 0.003 |    0.2    -6.7 1.00 0.001
+      50 |   -8.4    98.6 1.00 0.005 |    4.2    -8.7 1.00 0.004 |    1.0   -19.1 1.00 0.002
+     100 |    0.4    74.8 1.00 0.003 |    5.0   -37.6 1.00 0.004 |    1.9   -53.4 1.00 0.003
+     200 |    2.4    23.4 1.00 0.005 |   -1.8   -85.6 1.00 0.007 |   -5.0  -109.2 0.99 0.011
+     300 |    1.6    10.4 1.00 0.005 |   -7.8   -93.5 0.99 0.012 |  -11.0  -126.5 0.97 0.022
+     500 |    1.0     3.6 1.00 0.005 |  -17.4   -91.3 0.94 0.034 |  -17.2  -144.1 0.90 0.043
+     600 |    0.8     2.2 1.00 0.008 |  -23.2   -85.2 0.78 0.070 |  -19.9  -148.8 0.69 0.087
+     700 |    3.4    -1.6 0.84 0.057 |  -26.5   -60.0 0.38 0.166 |   -6.5  -177.4 0.36 0.175
+     800 |    0.3    -2.7 0.99 0.011 |  -29.8    20.4 0.35 0.178 |  -24.9   129.8 0.29 0.207
+    1000 |    1.1     1.4 1.00 0.007 |  -19.6    46.1 0.84 0.057 |  -16.9  -158.1 0.84 0.058
+    1500 |   -0.1    -1.6 1.00 0.001 |  -12.9    52.4 0.96 0.026 |  -30.6    90.5 0.94 0.035
+    2000 |    0.1    -1.1 1.00 0.001 |   -9.7    44.2 0.97 0.022 |  -33.9   129.3 0.89 0.045
+    3000 |    0.0     2.2 1.00 0.001 |   -6.6    37.7 0.98 0.017 |  -28.4   -57.7 0.95 0.029
+    4000 |    0.2    -0.6 1.00 0.001 |   -4.7    19.8 0.99 0.013 |  -33.5  -169.5 0.92 0.039
+    6000 |    0.0     0.3 1.00 0.001 |   -4.1    -3.0 0.99 0.012 |  -44.5   -25.5 0.35 0.181
+   10000 |    0.0    -0.1 1.00 0.002 |   -7.0   -39.5 0.93 0.036 |  -51.3  -135.1 0.04 0.626
+
+Setting A: |T| peak in 300-1500 Hz = -7.7 dB at 716.1 Hz (coherence there 0.32)
+           max|S| = 2.94 dB at 708 Hz   (this is the measured modulus margin)
+           |T| first drops below -3 dB at 179 Hz (closed-loop bandwidth)
+           |S| first reaches 0 dB at 98 Hz
+
+Setting B: |T| peak in 300-1500 Hz = -5.0 dB at 714.1 Hz (coherence there 0.43)
+           max|S| = 3.53 dB at 714 Hz   (this is the measured modulus margin)
+           |T| first drops below -3 dB at 173 Hz (closed-loop bandwidth)
+           |S| first reaches 0 dB at 97 Hz
+
+Slope of |S| between 5 and 50 Hz: 22.8 dB/decade
+Bands where coherence > 0.8 for S, CS and T (setting B):
+         1 -     544 Hz
+      1166 -    1193 Hz
+      1199 -    1850 Hz
+      1858 -    1871 Hz
+      1958 -    4291 Hz
+      4293 -    4331 Hz
+600-900 Hz region: median coherence T 0.46, CS 0.56 -> random error eps_T 0.05 (A) vs 0.14 (B)
+Above 6 kHz: median coherence T 0.04 -> y is mostly sensor noise / quantisation there
+  saved figure: figures/q13_frf.png
+  saved figure: figures/q13_compare.png
+
+Saved results/frf.mat

@@ -1,0 +1,46 @@
+==== Q1.4  Plant and controller from closed-loop data ====
+Plant P = H_ry/H_ru and controller C = H_ru/H_re (setting B, df = 1 Hz):
+  f [Hz] |   |P| dB    angle    eps    ok |   |C| dB    angle    eps    ok
+       2 |    -2.89     -5.0  0.007     1 |    43.19    -88.1  0.056     1
+       5 |    -3.12     -6.2  0.005     1 |    34.04    -91.4  0.015     1
+      10 |    -3.00     -6.9  0.005     1 |    27.56    -93.5  0.010     1
+      20 |    -3.12     -7.5  0.003     1 |    21.37    -98.1  0.006     1
+      50 |    -3.20    -10.4  0.004     1 |    12.58   -107.2  0.006     1
+     100 |    -3.06    -15.9  0.005     1 |     4.53   -112.4  0.006     1
+     200 |    -3.28    -23.6  0.013     1 |    -4.12   -109.0  0.008     1
+     300 |    -3.16    -33.0  0.025     1 |    -9.39   -103.9  0.013     1
+     400 |    -1.97    -40.2  0.039     1 |   -13.58   -100.5  0.023     1
+     500 |     0.21    -52.9  0.055     1 |   -18.38    -94.8  0.035     1
+     600 |     3.31    -63.6  0.112     0 |   -23.96    -87.4  0.071     0
+     700 |    20.08   -117.4  0.241     0 |   -29.91    -58.4  0.175     0
+     750 |    11.39    119.9  0.402     0 |   -31.71    -12.6  0.217     0
+     800 |     4.92    109.4  0.273     0 |   -30.10     23.1  0.178     0
+     900 |    -4.60     97.9  0.151     0 |   -25.05     45.6  0.098     0
+    1000 |     2.74    155.8  0.081     1 |   -20.78     44.8  0.057     1
+    1200 |    -9.43     70.9  0.069     1 |   -16.69     53.5  0.044     1
+    1500 |   -17.69     38.2  0.044     1 |   -12.86     54.0  0.026     1
+    2000 |   -24.28     85.1  0.050     1 |    -9.71     45.3  0.022     1
+    2500 |   -21.45     73.1  0.032     1 |    -8.15     40.5  0.020     1
+    3000 |   -21.80    -95.4  0.034     1 |    -6.58     35.5  0.017     1
+    4000 |   -28.77    170.7  0.041     1 |    -4.86     20.5  0.013     1
+    6000 |   -40.40    -22.5  0.181     0 |    -4.09     -3.3  0.012     1
+
+|P| difference between settings A and B: median 0.15 dB where coherence > 0.8, median 0.48 dB (max 1.8 dB) in 600-900 Hz
+Resonance peak of P: setting A 21.6 dB at 716 Hz, setting B 24.2 dB at 718 Hz
+  saved figure: figures/q14_plant_controller.png
+
+Independent check 1 (first half t < 9.23 s vs second half):
+   |P| difference: median 0.29 dB, 95th percentile 1.23 dB where both coherences > 0.8
+   in 650-850 Hz (low coherence): median 0.47 dB, max 2.2 dB
+
+Independent check 2 (naive H_uy = S_uy/S_uu):
+      10 Hz: naive -3.0 dB vs indirect -3.0 dB (difference -0.0 dB); -1/C would be -27.6 dB
+     100 Hz: naive -3.1 dB vs indirect -3.1 dB (difference -0.0 dB); -1/C would be -4.5 dB
+     500 Hz: naive 0.3 dB vs indirect 0.2 dB (difference +0.1 dB); -1/C would be 18.4 dB
+     700 Hz: naive 19.5 dB vs indirect 20.1 dB (difference -0.5 dB); -1/C would be 29.9 dB
+    1000 Hz: naive 2.0 dB vs indirect 2.7 dB (difference -0.8 dB); -1/C would be 20.8 dB
+    3000 Hz: naive -21.8 dB vs indirect -21.8 dB (difference +0.0 dB); -1/C would be 6.6 dB
+    6000 Hz: naive -40.4 dB vs indirect -40.4 dB (difference +0.0 dB); -1/C would be 4.1 dB
+  saved figure: figures/q14_checks.png
+
+Saved results/plant_controller.mat

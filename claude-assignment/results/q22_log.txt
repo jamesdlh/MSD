@@ -1,0 +1,34 @@
+==== Q2.2  Feedback design for maximum bandwidth ====
+A: integrator                                  k =    560.3  fc =   51.8 Hz  PM =  84.9  GM =   6.2 dB  max|S| =  5.99 dB  -3dB(T) =    57 Hz
+B: integrator + notch (zeta_p = 0.3)           k =   1308.6  fc =  126.4 Hz  PM =  71.2  GM =   6.1 dB  max|S| =  6.00 dB  -3dB(T) =   463 Hz
+B: integrator + notch (zeta_p = 0.5)           k =   1671.2  fc =  160.6 Hz  PM =  57.8  GM =   6.6 dB  max|S| =  6.00 dB  -3dB(T) =   408 Hz
+B: integrator + notch (zeta_p = 0.7)           k =   1812.1  fc =  165.0 Hz  PM =  49.7  GM =   7.4 dB  max|S| =  6.00 dB  -3dB(T) =   355 Hz
+B: integrator + notch (zeta_p = 1.0)           k =   1841.4  fc =  153.2 Hz  PM =  43.8  GM =   8.6 dB  max|S| =  6.00 dB  -3dB(T) =   296 Hz
+C: best skewed notch: fp = 1200 Hz, zeta_p = 0.7 -> fc = 279.2 Hz
+D: best skewed notch + 2nd notch: fp = 2500 Hz, zeta_p = 0.3 -> fc = 375.4 Hz
+Upper bound: integrator + pure 220 us delay    k =   5529.4  fc =  505.3 Hz  PM =  50.0  GM =   7.0 dB  max|S| =  6.00 dB  -3dB(T) =  1217 Hz
+Upper bound: + 1000 Hz zero, 1378/4000 Hz poles k =   4795.0  fc =  454.2 Hz  PM =  53.7  GM =   6.7 dB  max|S| =  6.00 dB  -3dB(T) =  1180 Hz
+
+FINAL controller (Q2.2):
+   C(s) = 4080/s * N1(s) * N2(s)
+   N1: skewed notch, zeros 490 Hz (zeta 0.1), poles 2500 Hz (zeta 0.3)
+   N2: notch, zeros 2144 Hz (zeta 0.02), poles 2144 Hz (zeta 0.3)
+   final                                       k =   4080.0  fc =  375.6 Hz  PM =  50.5  GM =   7.2 dB  max|S| =  5.99 dB  -3dB(T) =   852 Hz
+   modulus margin (distance to -1) = 0.501  (>= 0.5 required), max|S| at 661 Hz
+   phase cross-over at 819 Hz; closed loop stable: 1; |T| peak 1.93 dB
+   high-frequency gain of the skewed notch: (fp/fz)^2 = 26.0 (28.3 dB)
+   cross-check with allmargin (Pade 10): smallest GM 7.2 dB, PM 50.5 deg
+  saved figure: figures/q22_design_steps.png
+  saved figure: figures/q22_bode.png
+  saved figure: figures/q22_nyquist.png
+  saved figure: figures/q22_sensitivity.png
+
+Robustness check (final C, plant resonance changed, damping kept):
+   resonance at 466 Hz: fc 448 Hz, PM 21.8, GM 8.4 dB, max|S| 11.76 dB, stable 1
+   resonance at 514 Hz: fc 347 Hz, PM 55.6, GM 6.0 dB, max|S| 7.34 dB, stable 1
+Robust variant (meets GM/PM/MM for resonance at 466, 490 and 514 Hz):
+   notch zeros 490 Hz zeta 0.1, poles 2500 Hz zeta 0.3, k = 2385 -> nominal fc = 219 Hz (PM 67.3, GM 11.8 dB, max|S| 3.23 dB)
+   -> robustness to a 5 % resonance shift costs 157 Hz of bandwidth (42 %)
+
+Made-up Nyquist curve: PM = 52 deg, GM = 7.0 dB, but distance to -1 = 0.38 -> max|S| = 8.5 dB (> 6 dB)
+  saved figure: figures/q22_madeup_nyquist.png

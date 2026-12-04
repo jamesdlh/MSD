@@ -1,0 +1,33 @@
+==== Q1.2  Measured signals ====
+Samples N = 507229, Ts = 30 us, fs = 33333.3 Hz, length = 15.22 s
+r : min -0.500  max 1.500  mean 0.489 V
+y : min -0.773  max 1.848  mean 0.488 V
+u : min -1.565  max 1.995  mean 0.221 V
+e : rms 0.524 V,  check e = r - y : rms(e-(r-y)) = 0.0107 V
+Resolution (smallest step) of logged signals: r 4.88e-04 V, u 3.91e-02 V, y 4.88e-04 V
+  saved figure: figures/q12_overview.png
+
+Sweep restarts detected at t = [3.61 5.01 6.42 7.82 9.23 10.64 12.04 13.44 14.84] s
+Sweep period = 1.404 s, first sweep starts at t = 2.21 s -> 10 sweeps in the record
+Sweep rate = 2.82 decades per second (logarithmic sweep)
+Extrapolated sweep start = 1.1 Hz, end = 9520 Hz
+r amplitude = 1.00 V around an offset of 0.50 V (r stays between -0.50 and 1.50 V)
+First part (t < 2.21 s): slow sine, frequency from zero crossings = 1.00 Hz
+Around    20 Hz: y/r amplitude = 1.09, y lags r by 450 us (= 3 deg)
+Around   100 Hz: y/r amplitude = 1.25, y lags r by 1350 us (= 49 deg)
+Around   700 Hz: y/r amplitude = 0.14
+Around  3000 Hz: y/r amplitude = 0.13
+  saved figure: figures/q12_sweep_zoom.png
+  saved figure: figures/q12_hysteresis.png
+
+Hysteresis at 1 Hz (2 V peak-to-peak reference): max loop width = 0.303 V of u = 10.9 % of the u range used (2.79 V)
+Straight-line fit y = 0.720*u + 0.347  -> slope (static gain) 0.720, offset 0.347 V
+-> to reach y = min(r) = -0.50 V the controller needs u = -1.18 V (spec lower limit is -1 V)
+Ripple on e during the 1 Hz part: rms 0.043 V, peak 0.163 V, dominant frequency 696 Hz
+  (a 1 Hz sine through the loop would give only |S(1 Hz)| x 1 V ~ 0.005 V of error)
+
+--- 5x larger reference ---
+Fraction of samples with u < -1 V NOW: 11.5 % (min u = -1.565 V)
+u now spans -1.56..2.00 V. Scaling the swing by 5 (linear assumption): -8.7 .. 9.1 V
+That is 17.8 V peak-to-peak, while the allowed range -1..10 V is only 11 V wide.
+y now spans -0.77..1.85 V (peaks above r because |T| > 1 near 100 Hz). x5: 13.1 V peak-to-peak.

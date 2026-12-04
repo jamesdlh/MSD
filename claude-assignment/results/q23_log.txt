@@ -1,0 +1,17 @@
+==== Q2.3  Step response of the Q2.2 design ====
+Closed loop has internal delay(s): 0.00022 s
+Exact delay:  rise time 390 us, overshoot 24.4 %, settling time (2 %) 2.61 ms, peak 1.244 at 1045 us
+Pade(10):     rise time 390 us, overshoot 24.4 %, settling time (2 %) 2.61 ms
+Max difference between both step responses: 2.35e-04
+
+Rules of thumb (second-order like loop):
+   rise time ~ 0.35 / f_bw(-3 dB of T) = 0.35/852 Hz = 411 us   (measured 390 us)
+   rise time ~ 1.8/(2 pi fc)          = 763 us
+   PM 50.5 deg -> overshoot for a 2nd-order loop ~ 16 % (zeta ~ PM/100 = 0.51)
+   |T| peak 1.93 dB
+   slowest closed-loop pole: 490 Hz (zeta 0.10) -> time constant 3.25 ms
+   error 1 - y at 0.5 ms = 0.4624
+   error 1 - y at 1.0 ms = -0.2334
+   error 1 - y at 2.0 ms = 0.0458
+   error 1 - y at 5.0 ms = 0.0025
+  saved figure: figures/q23_step.png

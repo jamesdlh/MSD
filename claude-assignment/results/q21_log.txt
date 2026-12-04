@@ -1,0 +1,35 @@
+==== Q2.1  The design plant ====
+Input delay = 220 us, sample time = 0 (0 = continuous time)
+Largest relative difference .mat vs .csv frequency response: 0.00e+00
+DC gain = 0.5748 (-4.81 dB)
+
+POLES:
+      490.0 Hz   zeta =  0.100   (complex pair)
+     1378.0 Hz   zeta =  1.000   (real)
+     2144.0 Hz   zeta =  0.020   (complex pair)
+     2740.0 Hz   zeta =  0.030   (complex pair)
+     4000.0 Hz   zeta =  1.000   (real)
+ZEROS:
+     1000.0 Hz   zeta =  1.000   (real)
+     1532.0 Hz   zeta =  0.070   (complex pair)
+     2615.0 Hz   zeta =  0.010   (complex pair)
+Relative degree (poles - zeros) = 3 -> high-frequency slope -60 dB/decade
+  saved figure: figures/q21_plant.png
+Peak near  490 Hz: 9.1 dB at 485 Hz = +13.9 dB above the DC level
+Peak near 2144 Hz: -2.7 dB at 2143 Hz = +2.1 dB above the DC level
+Peak near 2740 Hz: -17.7 dB at 2776 Hz = -12.9 dB above the DC level
+Plant phase reaches -180 deg first at 548 Hz (with delay) / 2210 Hz (without)
+
+Phase budget [deg]:
+  f [Hz]      delay   res 490 Hz    pole 1378      zero 1000        other      total
+     100       -7.9         -2.4         -4.2            5.7         -1.1       -9.9
+     200      -15.8         -5.6         -8.3           11.3         -2.2      -20.6
+     300      -23.8        -11.1        -12.3           16.7         -3.2      -33.7
+     400      -31.7        -26.1        -16.2           21.8         -4.2      -56.4
+     500      -39.6       -101.4        -19.9           26.6         -5.2     -139.6
+    1000      -79.2       -172.7        -36.0           45.0         -7.3     -250.1
+
+Plant phase passes -90 deg at 457 Hz (with delay) and 491 Hz (without delay)
+   -> with an integrator, the loop phase is -180 deg there, right at the 490 Hz resonance peak.
+Without ANY resonance (only delay + 1000 Hz zero + 1378/4000 Hz poles) the phase is -90 deg at 1064 Hz
+   -> even then an integrator loop has its phase cross-over near 1 kHz: the delay sets the final limit.

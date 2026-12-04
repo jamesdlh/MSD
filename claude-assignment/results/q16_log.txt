@@ -1,0 +1,23 @@
+==== Q1.6  What is inside the controller ====
+Low frequency: |C| slope 2->20 Hz = -21.8 dB/decade, phase at 2/5/10 Hz = -88.1 / -91.4 / -93.5 deg
+  -> integrator: an ideal I-action gives -20 dB/decade and -90 deg
+Phase at 100 Hz = -112.5 deg (extra lag below the dip)
+Deepest dip: -35.8 dB at 733 Hz (plant resonance was at ~716 Hz)
+Phase after the dip: 54.0 deg at 1.5 kHz (phase LEAD), |C| rises 16.0 dB from 1 to 4 kHz
+High-frequency phase slope 6-9 kHz -> 27 us of delay (one sample = 30 us)
+
+structure                          ki     f_PI   fz[Hz]      zz   fp[Hz]      zp      extra  J/J(C1)
+C1: PI * notch * delay           1593    148.5    741.4   0.085      493    3.77       14.6     1.00   (extra = tau [us])
+C2: PI * notch * low-pass        1594    152.4    740.0   0.092      638    4.75     6004.0     0.71   (extra = f_LP [Hz])
+C3: I * notch * delay            1224      NaN    786.8   0.000     5983    1.65        0.0    25.23   (extra = tau [us])
+C1: median |C_fit/C_data - 1| = 6.0 %, 90th percentile 20.2 %
+C1 notch denominator has zeta > 1 -> two REAL poles at 67 Hz and 3658 Hz (a wide notch)
+C1: proportional gain above the PI zero kp = ki/w_PI = 1.71 (4.6 dB)
+
+Measured loop L = T/S:
+   cross-over (|L| = 1) at 112 Hz, phase margin 50.2 deg (coherence there T 1.00, S 1.00)
+   max|S| = 3.85 dB at 714 Hz  -> modulus margin 1/max|S| = 0.64
+   phase passes -180 deg (mod 360) at [1006 1008 1009 4076 4078 4082 4083 4086 4089 4090 4093 4095] Hz
+   smallest gain margin in the trusted band: 17.5 dB at 1006 Hz
+   (in 600-900 Hz the coherence is too low to read a reliable margin; there |L| peaks at -8.4 dB)
+  saved figure: figures/q16_controller.png

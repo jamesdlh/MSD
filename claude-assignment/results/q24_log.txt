@@ -1,0 +1,47 @@
+==== Q2.4  Feedforward ====
+Ideal F = 1/P = exp(+s*220us) * (1/P0):
+   exp(+s tau) = a PREDICTION of 220 us into the future -> not causal
+   P0 has 8 poles and 5 zeros -> 1/P0 has 3 more zeros than poles -> improper (pure derivatives)
+   all zeros of P0 are in the left half plane (stable inverse possible): 1
+   but two zero pairs are very lightly damped (1532 Hz zeta 0.07, 2615 Hz zeta 0.01):
+   inverting them gives sharp resonances in F -> very sensitive to model errors.
+
+Choice of the low-pass corner (2 ms move, feedback = Q2.2 design):
+feedforward                    max|e| [V]  rms e [V]    max f [V]     |F(inf)|
+none (feedback only)                4.376      1.367            -            -
+DC + 490 Hz inverse, fLP 1000       3.257      1.163        17.40          7.2
+DC + 490 Hz inverse, fLP 2000       2.726      0.942        17.42         29.0
+DC + 490 Hz inverse, fLP 3000       2.458      0.844        17.50         65.2
+DC + 490 Hz inverse, fLP 5000       2.213      0.758        17.54        181.2
+full inverse 1/P0, fLP 3000         2.583      0.890        17.60     resonant
+
+Practical F(s) = (1/K0)(s^2/w0^2 + 2 z0 s/w0 + 1)/(s/wLP + 1)^2 * N2(s), K0 = 0.5748, f0 = 490 Hz, z0 = 0.1, fLP = 3000 Hz
+   N2 = the same 2144 Hz notch as in C, so f does not excite the lightly damped 2144 Hz mode
+   ringing late after the move (t > 6 ms): peak-to-peak e = 0.027 V without N2 in F, 0.009 V with N2
+   |F| at DC = 1.740 (= 1/K0), |F| at high frequency -> (fLP/f0)^2/K0 = 65.2
+
+max | (d->y)_b - P S |  = 8.16e-14
+max | (n->y)_b - S |    = 2.92e-14
+max | (r->y)_b - (T + P S F) | = 7.93e-14
+
+Tracking error |r -> e| (dB):
+  f [Hz]      FB only      FB + FF FB + FF + preview         |1-PF|
+       1        -51.4       -104.5           -112.9          -53.0
+      10        -31.4        -64.5            -72.9          -33.0
+      50        -17.4        -36.5            -44.9          -19.1
+     100        -11.3        -24.4            -32.8          -13.1
+     200         -5.0        -12.1            -20.4           -7.1
+     300         -1.0         -4.7            -12.9           -3.7
+     500          4.4          4.8             -2.9            0.4
+    1000          3.0          6.8              1.2            3.8
+Delay alone limits the FF: |1 - exp(-j w tau)| = -17.2 dB at 100 Hz, -37.2 dB at 10 Hz
+  saved figure: figures/q24_ff_freq.png
+
+Time simulation with the chosen F (fLP = 3000 Hz), 0 -> 10 V minimum-jerk move in 2 ms:
+   feedback only        : max |e| = 4.376 V, rms e = 1.367 V
+   feedback + FF        : max |e| = 2.458 V, rms e = 0.844 V
+   FB + FF with preview : max |e| = 1.002 V, rms e = 0.341 V
+   velocity error estimate tau * max(dr/dt) = 2.06 V (what the delay alone causes)
+   type-1 loop velocity error max(dr/dt)/(k*K0) = 4.00 V (feedback only)
+   max f (feedforward signal) = 17.50 V
+  saved figure: figures/q24_ff_time.png

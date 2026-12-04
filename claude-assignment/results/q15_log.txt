@@ -1,0 +1,41 @@
+==== Q1.5  Physical interpretation of the estimated plant ====
+DC gain (2-20 Hz): |P| = 0.701 (-3.08 dB)
+Phase at 2, 5, 10, 20 Hz: [-5 -6.2 -6.9 -7.5] deg
+  (a 250 us delay would give only -0.2, -0.5, -0.9, -1.8 deg)
+Resonance peaks (prominence > 6 dB):      [716 1005 2108 2274 2600] Hz
+   their heights:                           [22.7 3.5 -19.5 -19.9 -11.2] dB
+Anti-resonance dips (prominence > 6 dB):  [959 1940 2185 2441 4756] Hz
+|P| at 300 Hz relative to DC: -0.08 dB (one undamped 720 Hz mode alone would give +1.66 dB)
+
+Delay from phase slope: 298 us (2.65-4.25 kHz), 240 us (1.2-1.85 kHz)
+  (these slopes still contain a bit of phase from nearby modes, so they are upper values)
+
+Best fit on 2-900 Hz:
+   K = 0.697   f0 = 722.0 Hz   zeta = 0.0078   f_RC = 542 Hz   tau = 0 us   phi_h = 5.3 deg
+   half-power bandwidth of the resonance 2*zeta*f0 = 11.2 Hz
+   median |P_model/P_data - 1| in 2-550 Hz = 4.1 %
+   phase change from 1200 to 4249 Hz: data -293 deg, model -18 deg
+   -> the model misses a delay of about 251 us that is clearly present at high frequency
+
+Refit with f_RC FIXED and tau free (2-900 Hz):
+  fRC [Hz]   tau [us]    f0 [Hz]       zeta      phi_h  J / J(best)
+       500          0      718.2     0.0029        4.9         1.18
+      1000         84      764.0     0.0433        5.8         2.65
+      2000        130      803.9     0.1100        5.9         3.65
+      5000        157      831.7     0.1622        5.9         3.92
+   1000000        185      837.6     0.1728        5.9         3.97
+(1e6 Hz = no RC pole at all.)
+
+(i) payload doubled, beta = 0.5: f0 722 -> 589 Hz, zeta 0.0078 -> 0.0063, peak +1.8 dB, DC gain unchanged
+
+(i) payload doubled, beta = 1.0: f0 722 -> 511 Hz, zeta 0.0078 -> 0.0055, peak +3.0 dB, DC gain unchanged
+
+(ii) R halved, scenario a: RC corner 542 -> 1085 Hz.
+    at  100 Hz: phase +5.2 deg, magnitude +0.11 dB
+    at  300 Hz: phase +13.5 deg, magnitude +0.84 dB
+    at  500 Hz: phase +17.9 deg, magnitude +1.84 dB
+    at 1000 Hz: phase +18.9 deg, magnitude +3.76 dB
+    at 3000 Hz: phase +9.6 deg, magnitude +5.63 dB
+(ii) R halved, scenario b: RC corner 5000 -> 10000 Hz: at 1 kHz +5.6 deg, +0.13 dB (hardly visible)
+  saved figure: figures/q15_model_fit.png
+  saved figure: figures/q15_whatif.png
