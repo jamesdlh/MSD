@@ -1,4 +1,4 @@
-# claude-assignment: full worked solution of MSD Assignment 1, Part A
+# claude-assignment: full worked solution of MSD Assignment 1, Part A, bruh
 
 This folder is a complete, reproducible worked solution of
 **ME46085 Mechatronic System Design, Assignment 1 Part A (2026–2027)**,
