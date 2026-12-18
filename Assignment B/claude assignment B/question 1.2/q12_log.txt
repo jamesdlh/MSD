@@ -1,0 +1,27 @@
+Check 1, Parseval (sum(PSD)*df against the variance of the record):
+  d: 50.06345 V^2  vs  var 50.06345 V^2
+  n: 12.55454 um^2 vs  var 12.55454 um^2
+
+RMS budget of the measured output y, C1:
+  contribution of d : 0.3462 um RMS
+  contribution of n : 0.3781 um RMS
+  total (RSS, uncorrelated d and n): 0.5126 um RMS
+  total with the real phase relation (coherent): 0.6782 um RMS
+  (for comparison: true stage position x = PS d - T n: 3.5512 um RMS)
+
+Steps in the CPS [um^2]:      d-part     n-part     coherent total
+     20 Hz                    0.11712    0.08833    0.40874  (89 % of total power)
+   1480 Hz                    0.00000    0.03327    0.03326  (7 % of total power)
+   2000 Hz                    0.00107    0.01121    0.00614  (1 % of total power)
+  broadband rest                                     0.01180  (3 %)
+
+At 20 Hz: phase of n relative to d 0.1 deg; in y the d-part and n-part are 2.0 deg apart
+   |d-part| 0.4840, |n-part| 0.4203, |sum| 0.9042 um (amplitudes)  -> RSS would say 0.6410
+At 2000 Hz: phase of n relative to d -0.1 deg; in y the d-part and n-part are -152.3 deg apart
+   |d-part| 0.0463, |n-part| 0.1497, |sum| 0.1108 um (amplitudes)  -> RSS would say 0.1567
+Correlation coefficient of the broadband parts of d and n: 0.027 (0 = uncorrelated)
+
+Check 2, time simulation (exact delay, dt = 2 us, last of 3 repeated records):
+  RMS of simulated y: 0.6839 um  (frequency domain coherent: 0.6782, RSS: 0.5126)
+Check 3, by hand at 20 Hz: d-part 0.484/sqrt2 = 0.3422 um RMS, n-part 0.420/sqrt2 = 0.2972 um RMS
+  CPS steps at 20 Hz give 0.3422 and 0.2972 um RMS

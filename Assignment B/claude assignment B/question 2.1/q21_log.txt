@@ -1,0 +1,24 @@
+Phase of P*F (Assignment A FF) and of P0*F (= with time advance):
+     50 Hz: |PF| 1.000, phase    -5.6 deg | phase(P0 F)   -1.7 deg | delay alone -w tau =   -4.0 deg
+    100 Hz: |PF| 0.999, phase   -11.3 deg | phase(P0 F)   -3.3 deg | delay alone -w tau =   -7.9 deg
+    200 Hz: |PF| 0.995, phase   -22.6 deg | phase(P0 F)   -6.8 deg | delay alone -w tau =  -15.8 deg
+    500 Hz: |PF| 0.957, phase   -57.1 deg | phase(P0 F)  -17.5 deg | delay alone -w tau =  -39.6 deg
+   1000 Hz: |PF| 0.730, phase  -114.5 deg | phase(P0 F)  -35.2 deg | delay alone -w tau =  -79.2 deg
+Group delay of the two 3 kHz low-pass filters at DC: 2/(2*pi*3000) = 106.1 us
+
+Peak feedforward voltage for a 10 um minimum-jerk move:
+  Tm = 0.40 ms: max|f| = 48.04 V
+  Tm = 0.50 ms: max|f| = 35.06 V
+  Tm = 0.60 ms: max|f| = 26.89 V
+  Tm = 0.75 ms: max|f| = 19.37 V
+  Tm = 1.00 ms: max|f| = 17.40 V
+  Tm = 2.00 ms: max|f| = 17.40 V
+  30 V is reached at Tm = 0.557 ms. Chosen: Tm = 1 ms (margin of a factor 1.7).
+  Constant part 10 um / K0 = 17.40 V; a raw 10 um step would ask 652 V (not allowed).
+
+Tracking error, Tm = 1 ms, feedback C1 in both cases:
+  FB + FF, no advance:   max|e| 4.676 um, RMS 1.3618 um
+  FB + FF, 220 us adv.:  max|e| 1.666 um, RMS 0.4557 um
+  FF alone (no feedback): max|e| 5.149 um (no adv.) vs 1.854 um (adv.)
+  Estimate without advance: tau * max(dr/dt) = 4.125 um
+  max|f| 17.40 V (no adv.), 17.40 V (adv.) - advancing only shifts f in time

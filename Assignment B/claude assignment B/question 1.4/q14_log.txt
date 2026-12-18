@@ -1,0 +1,18 @@
+Triangle, peak 10.003 V at 20 Hz. Fundamental amplitude 8A/pi^2 = 8.108 V (81 % of A)
+Power in the fundamental: 98.55 % of the triangle power
+
+  k   f [Hz]   |a_k| [V]   |PS| C1    |PS| C2   x-amp C1 [um]  x-amp C2 [um]  ratio
+  1      20     8.1081    0.04838   0.00605     0.39229        0.04908     7.99
+  3      60     0.9009    0.14637   0.15007     0.13187        0.13520     0.98
+  5     100     0.3243    0.24821   0.25782     0.08050        0.08362     0.96
+  7     140     0.1655    0.35707   0.37139     0.05909        0.06145     0.96
+  9     180     0.1001    0.47727   0.49580     0.04778        0.04963     0.96
+ 11     220     0.0670    0.61518   0.63759     0.04122        0.04272     0.96
+
+RMS (powers added, harmonics orthogonal):  C1 0.3160 um, C2 0.1594 um  -> reduction 1.98x
+RMS of the sine-only case (1.3):            C1 0.3422 um, C2 0.0428 um  -> reduction 7.99x
+Share of the C2 error power from harmonics k >= 3: 95 %
+Peak |x| from the Fourier sum:  C1 0.6142 um, C2 0.6261 um -> reduction 0.98x
+Upper bound "sum of amplitudes": C1 1.1391, C2 0.8152 um
+Time simulation (last period): C1 peak 0.6142, RMS 0.3160; C2 peak 0.6261, RMS 0.1594 um
+  reduction: peak 0.98x, RMS 1.98x

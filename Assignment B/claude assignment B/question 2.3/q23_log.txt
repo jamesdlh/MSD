@@ -1,0 +1,21 @@
+1 ms move, 0 -> 10 um, feedback C1 + F with advance tau_a:
+  advance             max|e| [um]   RMS e [um]   e at end of move [um]
+  no advance                  4.676      1.2181       -0.319
+  180 us (wrong estimate)     2.209      0.5609       -0.893
+  220 us (true delay)         1.666      0.4078       -0.670
+  260 us (over-estimate)      1.136      0.2591       -0.353
+  estimate of the extra peak error for 40 us too little advance: 40 us * max(dr/dt) = 0.750 um
+  difference in peak error between 180 and 220 us in the simulation: 0.543 um
+
+Sweep of tau_a: lowest RMS error at 320 us (0.1233 um), lowest peak at 320 us (0.491 um)
+  = plant delay 220 us + lag of the two 3 kHz low-pass filters in F (106 us) = 326 us
+
+Peak error for 180 us vs 220 us advance, for different move times:
+  Tm [ms]  max|e| 180us  max|e| 220us  increase
+    0.6        3.175        2.685      0.490 um
+    1.0        2.209        1.666      0.543 um
+    2.0        0.929        0.661      0.268 um
+    5.0        0.195        0.137      0.058 um
+
+Hand check at 100 Hz: |S| = 0.4149, |1 - e^{-j w 40us}| = 2 sin(pi*100*40e-6) = 0.02513
+  with P0F ~ 1: |e/r| ~ 0.01043;  exact with P0F: 180 us 0.03474, 220 us 0.02431

@@ -1,0 +1,16 @@
+Dominant components (amplitude, phase of the sine):
+  f [Hz]     d [V]     n [um]   phase(n)-phase(d) [deg]
+      20    10.003     5.001       0.1
+    1480     0.008     0.248       4.9
+    2000     0.195     0.125      -0.1
+White floor (median amplitude per bin): d 0.0017 V, n 0.0016 um
+RMS of whole records: d 7.076 V, n 3.543 um
+RMS of the broadband part: d 0.100 V, n 0.099 um
+
+C1 at the dominant frequencies, and the predicted amplitude in y:
+  f [Hz]    |S|      |PS| [um/V]   d-part [um]   n-part [um]
+      20    0.084      0.0484        0.4840        0.4203
+    1480    1.041      0.0231        0.0002        0.2580
+    2000    1.197      0.2374        0.0463        0.1497
+Predicted RMS per tone (amplitude/sqrt2), uncorrelated: d 0.344 um, n 0.364 um
+Broadband n through |S| ~ 1 above crossover: about 0.099 um RMS (rough)
